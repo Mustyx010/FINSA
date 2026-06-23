@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Finsa FC KWASU Finance Department</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="kwasu-strip">
+    <img src="https://kwasu.edu.ng/wp-content/uploads/2024/03/kwasu-big-en-240x93.png" alt="KWASU" onerror="this.style.display='none'" />
+    <span>THE GREEN UNIVERSITY, MALETE, KWARA STATE</span>
+  </div>
+  <div class="nav-row">
+    <div class="club-identity">
+      <div class="club-crest">&#9917;</div>
+      <div>
+        <div class="club-name">FINSA FC</div>
+        <div class="club-sub">DEPT OF FINANCE &middot; KWASU</div>
+      </div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showPage('squad')">Squad</button>
+      <button class="nav-tab"        onclick="showPage('gallery')">Gallery</button>
+    </div>
+  </div>
+</nav>
+
+<!-- SQUAD PAGE -->
+<div id="squad-page">
+
+  <!-- Profile view (hidden by default) -->
+  <div id="profile-page">
+    <div class="content">
+      <button class="back-btn" onclick="closeProfile()">&larr; Back to Squad</button>
+      <div class="profile-hero" id="profile-hero">
+        <div class="profile-hero-accent" id="profile-accent"></div>
+        <div class="profile-hero-body">
+          <div class="profile-top">
+            <div class="profile-avatar" id="profile-avatar">
+              <span class="pav-num" id="pav-num"></span>
+              <span class="pav-init" id="pav-init"></span>
+            </div>
+            <div style="flex:1; min-width:180px">
+              <div class="capt-label" id="capt-label" style="display:none">&#9733; TEAM CAPTAIN</div>
+              <div class="profile-name" id="profile-name"></div>
+              <span class="pos-pill" id="profile-pos-pill"></span>
+              <div class="profile-meta" id="profile-meta"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <div class="ps-title">Player Bio</div>
+        <div class="ps-bio" id="profile-bio"></div>
+      </div>
+
+      <div class="profile-section">
+        <div class="ps-title">2024/25 Season Stats</div>
+        <div class="stats-grid" id="profile-stats-grid"></div>
+        <div id="profile-bars"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Squad list -->
+  <div id="squad-list">
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-badge">2024/25 Season</div>
+        <h1>The <span>Finsa</span> Squad</h1>
+        <p>KWARA STATE UNIVERSITY &middot; DEPARTMENT OF FINANCE</p>
+        <div class="stats-strip" id="hero-stats"></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="filter-row" id="filter-row"></div>
+      <div class="section-header">
+        <span class="sh-label" id="sq-label">Full Squad</span>
+        <span class="sh-count" id="sq-count"></span>
+      </div>
+      <div class="squad-grid" id="squad-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY PAGE -->
+<div id="gallery-page" style="display:none">
+  <div class="content">
+    <div class="gallery-header">
+      <div class="gh-eyebrow">Media</div>
+      <div class="gh-title">Team <span>Gallery</span></div>
+      <div class="gh-sub">Match days, training sessions &amp; squad moments</div>
+    </div>
+    <div class="filter-row" id="gallery-filter-row"></div>
+    <div class="section-header">
+      <span class="sh-label" id="gal-label">All Photos</span>
+      <span class="sh-count" id="gal-count"></span>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+    <div style="margin-top:1.5rem;padding:1rem 1.2rem;border-radius:12px;background:rgba(124,58,237,0.08);border:1px dashed rgba(124,58,237,0.3);display:flex;align-items:center;gap:0.75rem;">
+      <span style="font-size:1.3rem">&#128247;</span>
+      <div>
+        <div style="color:#A78BFA;font-weight:700;font-size:0.82rem">Replace with real photos</div>
+        <div style="color:#6B5F8A;font-size:0.72rem;margin-top:2px">Swap the emoji cards with &lt;img&gt; tags pointing to your actual team photos.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-card" id="lb-card">
+    <div class="lb-thumb" id="lb-thumb">
+      <button class="lb-close" onclick="closeLightbox()">&times;</button>
+      <button class="lb-prev"  onclick="lbNav(-1)">&lsaquo;</button>
+      <button class="lb-next"  onclick="lbNav(1)">&rsaquo;</button>
+    </div>
+    <div class="lb-info">
+      <div class="lb-cat"   id="lb-cat"></div>
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-desc"  id="lb-desc"></div>
+      <div class="lb-date"  id="lb-date"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-kwasu">
+    <img src="https://kwasu.edu.ng/wp-content/uploads/2024/03/kwasu-big-en-240x93.png" alt="KWASU" onerror="this.style.display='none'" />
+    <span>Kwara State University, Malete, Kwara State, Nigeria</span>
+  </div>
+  <div class="footer-club">
+    <div class="footer-club-name">FINSA FC</div>
+    <div class="footer-club-sub">Department of Finance &middot; Kwara State University &middot; &copy; 2025</div>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
